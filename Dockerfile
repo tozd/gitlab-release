@@ -8,7 +8,7 @@ RUN apk --update add make bash git gcc musl-dev ca-certificates tzdata && \
 COPY . /go/src/gitlab-release
 WORKDIR /go/src/gitlab-release
 # We want Docker image for build timestamp label to match the one in
-# the binary so we take a timestamp once outside and pass it in.
+# the binary so we compute a timestamp once outside and pass it in.
 ARG BUILD_TIMESTAMP
 RUN \
   BUILD_TIMESTAMP=$BUILD_TIMESTAMP make build-static && \
