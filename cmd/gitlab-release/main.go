@@ -31,7 +31,7 @@ func main() {
 				"You can provide some configuration options as environment variables.",
 		),
 		kong.Vars{
-			"version": fmt.Sprintf("version %s (build on %s, git revision %s)", version, buildTimestamp, revision),
+			"version": fmt.Sprintf("version %s (built on %s, git revision %s)", version, buildTimestamp, revision),
 		},
 		kong.UsageOnError(),
 		kong.Writers(
